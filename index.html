@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PanelProsesor</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Consolas, monospace;
+}
+
+body{
+    overflow:hidden;
+    background:black;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.login-box{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:350px;
+    padding:30px;
+    background:rgba(0,0,0,0.75);
+    border:1px solid #00ff00;
+    box-shadow:0 0 30px #00ff00;
+    backdrop-filter:blur(4px);
+}
+
+.glitch{
+    color:#00ff00;
+    text-align:center;
+    font-size:35px;
+    font-weight:bold;
+    text-shadow:
+        0 0 10px #00ff00,
+        0 0 20px #00ff00;
+    animation:glitch 1s infinite;
+}
+
+@keyframes glitch{
+    0%{transform:translate(0);}
+    20%{transform:translate(-2px,2px);}
+    40%{transform:translate(2px,-2px);}
+    60%{transform:translate(-2px,0);}
+    80%{transform:translate(2px,0);}
+    100%{transform:translate(0);}
+}
+
+.sub{
+    color:#00aa00;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    background:black;
+    color:#00ff00;
+    border:1px solid #00ff00;
+    outline:none;
+}
+
+input:focus{
+    box-shadow:0 0 15px #00ff00;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    background:#00ff00;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    box-shadow:0 0 20px #00ff00;
+}
+
+#msg{
+    text-align:center;
+    color:#00ff00;
+    margin-top:15px;
+}
+
+.scanline{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:repeating-linear-gradient(
+        transparent 0px,
+        rgba(0,255,0,0.04) 2px,
+        transparent 4px
+    );
+    pointer-events:none;
+}
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="login-box">
+    <div class="glitch">PANELPROSESOR</div>
+    <div class="sub">SYSTEM ACCESS</div>
+
+    <input type="text" placeholder="USERNAME">
+    <input type="password" placeholder="PASSWORD">
+
+    <button onclick="login()">LOGIN</button>
+
+    <div id="msg"></div>
+</div>
+
+<div class="scanline"></div>
+
+<script>
+function login(){
+    document.getElementById("msg").innerHTML=
+    "ACCESS GRANTED";
+}
+
+// MATRIX EFFECT
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+const chars="01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const fontSize=16;
+const columns=canvas.width/fontSize;
+const drops=[];
+
+for(let x=0;x<columns;x++){
+    drops[x]=1;
+}
+
+function draw(){
+    ctx.fillStyle="rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="#00ff00";
+    ctx.font=fontSize+"px monospace";
+
+    for(let i=0;i<drops.length;i++){
+        const text=chars[Math.floor(Math.random()*chars.length)];
+        ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+        if(drops[i]*fontSize>canvas.height && Math.random()>0.975){
+            drops[i]=0;
+        }
+
+        drops[i]++;
+    }
+}
+
+setInterval(draw,35);
+</script>
+
+</body>
+  </html>
